@@ -1,138 +1,91 @@
-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>A Noite Eterna</title>
-<meta name="claude:search" content="Guia em português sobre Amanises e a Noite Eterna, história de um RP de Minecraft. Traz resumos que abrem e fecham e as páginas de um livro com botão de copiar.">
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><title>Amanises, o Desespero</title>
+<meta name="claude:search" content="Grimório em português sobre Amanises, entidade de um RP de Minecraft. Traz a história, o culto, um livro para copiar e um guia que responde perguntas. Visual noturno com lua e pétalas.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link href="https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@600&family=Alegreya:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Pirata+One&family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#0f0a1f;--tx:#eee6f7;--ac:#d8b8ff;--rose:#b0306a;--page:#f6ead0;--ink:#2b1d18;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
-body{margin:0;background:radial-gradient(circle at 50% 0,#3b2463,var(--bg) 620px) var(--bg);color:var(--tx);font:18px/1.65 Alegreya,Georgia,serif}
-main{max-width:640px;margin:auto;padding:40px 18px;text-align:center}
-.moon{width:130px;height:130px;margin:0 auto 24px;border-radius:50%;background:#120b22;box-shadow:-14px 6px 0 -2px #efe2ff inset,0 0 60px 12px #9d6bff66}
-h1,h2,summary{font-family:'Grenze Gotisch',Georgia,serif;font-weight:600;color:var(--ac)}
-h1{font-size:clamp(3.2rem,14vw,5rem);line-height:.95;margin:0 0 12px;text-shadow:0 0 24px #9d6bffaa}
-h2{font-size:2.2rem;margin:52px 0 18px}
-details{text-align:left;background:#ffffff0d;border:1px solid #d8b8ff33;border-radius:14px;padding:12px 20px;margin-top:12px}
-details[open]{border-color:var(--rose);box-shadow:0 0 24px #b0306a44}
-summary{font-size:1.6rem;cursor:pointer}
-figure{display:none;margin:0 auto;max-width:300px;min-height:400px;box-sizing:border-box;text-align:left;background:linear-gradient(90deg,#d9c59c,var(--page) 12%);color:var(--ink);border:10px solid #7a3324;border-radius:6px 18px 18px 6px;padding:22px;box-shadow:0 18px 50px #0009;flex-direction:column}
-figure.on{display:flex}
-pre{font:19px/1.45 Alegreya,Georgia,serif;white-space:pre-wrap;margin:0 0 14px;flex:1}
-figcaption{display:flex;justify-content:space-between;align-items:center;font-size:15px}
-button{font:inherit;background:var(--rose);color:#fff;border:0;border-radius:99px;padding:8px 20px;cursor:pointer}
-nav{display:flex;justify-content:center;gap:12px;margin-top:20px}
-
-body::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 130px 90px,#d8b8ff,transparent),radial-gradient(2px 2px at 80px 170px,#fff8,transparent);background-size:190px 210px;opacity:.6}
-main{position:relative}
-.petal{position:fixed;top:-20px;width:11px;height:16px;border-radius:80% 0;background:linear-gradient(#b0306a,#2a0a22);pointer-events:none;animation:fall linear infinite}
-@keyframes fall{to{transform:translate(70px,110vh) rotate(540deg)}}
-@media(prefers-reduced-motion:reduce){.petal{display:none}}
-h1{background:linear-gradient(#fff,#b98cff);-webkit-background-clip:text;background-clip:text;color:transparent;text-shadow:none;filter:drop-shadow(0 0 14px #9d6bff99)}
-.rose{display:block;margin:30px auto 8px}
-details{backdrop-filter:blur(6px);background:linear-gradient(135deg,#ffffff14,#b0306a14)}
-figure{outline:2px solid #d9a441;outline-offset:-6px}
-pre::first-line{font-weight:700;color:#5b2a86}
-
-.moon{animation:pulse 5s ease-in-out infinite}
-@keyframes pulse{50%{box-shadow:-14px 6px 0 -2px #efe2ff inset,0 0 90px 26px #9d6bff88;transform:translateY(-8px)}}
-figure.on{animation:flip .5s}
-@keyframes flip{from{transform:perspective(900px) rotateY(-60deg);opacity:0}}
-details[open]>p{animation:up .4s}
-@keyframes up{from{opacity:0;transform:translateY(8px)}}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.cards div{border:1px solid #d8b8ff44;border-radius:14px;padding:14px;transition:transform .3s,box-shadow .3s}
-.cards div:hover{transform:translateY(-6px);box-shadow:0 8px 26px #9d6bff66}
-.cards b{display:block;color:var(--ac);font-size:1.25rem}
-#log{height:270px;overflow:auto;text-align:left;display:flex;flex-direction:column;gap:8px;padding:12px;border:1px solid #d8b8ff44;border-radius:14px;background:#0006}
-#log p{margin:0;padding:8px 14px;border-radius:14px;background:#3b2463;align-self:flex-start;max-width:85%;animation:up .3s}
-#log p.eu{background:var(--rose);align-self:flex-end}
-.q{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:12px 0}
-#ask{width:100%;box-sizing:border-box;font:inherit;padding:10px 16px;border-radius:99px;border:1px solid #d8b8ff66;background:#1a1030;color:var(--tx)}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body><main><div class="moon"></div><h1>A Noite Eterna</h1><p>Tudo sobre Amanises em um só lugar.</p><details open><summary>Quem é</summary><p>Amanises, chamada de Mãe, é ligada à Noite Eterna. Fala com voz gentil e chama as pessoas de filho ou filha.</p><p>Ela procura quem sofre em silêncio. Não exige que você seja feliz, esqueça seus mortos ou perdoe: quer que você não sofra sozinho.</p></details><details><summary>Como encontrar</summary><p>Procure círculos de pedra perto dos reinos, com símbolos gravados, rosas negras e velas apagadas.</p><p>Há oferendas ali (os livros não dizem quais). Seja gentil e diga que Amanises te chamou. O presente que ela der pode não ser agradável.</p></details><details><summary>Sinais</summary><p>Uma voz no sono, mãos sujas de terra sem lembrar de ter saído, pétalas negras no chão e ouvir os pensamentos de quem te desperta pena.</p></details><details><summary>O culto</summary><p>Os livros citam os Espinhos e um Rosário da Noite Eterna. Os devotos recebem uma rosa. Quem se afasta não é perseguido.</p></details><details><summary>Mistérios</summary><p>Ela disse que ainda se lembra de como era ser a mulher do chá, e pediu segredo.</p><p>Nox ficou estranho ao ouvir sobre o sorriso dela. Teoria: ele a conheceu antes. Vale perguntar a ele.</p></details><svg class="rose" width="90" height="110" viewBox="0 0 90 110" aria-hidden="true"><path d="M45 55V106M45 82q-24 2-28-16q22-2 28 16M45 92q22 0 27-16q-21-3-27 16" fill="#1f3b2c" stroke="#3f6b4f" stroke-width="3"/><g fill="#1a0b16" stroke="#d0508a" stroke-width="1.5"><circle cx="45" cy="34" r="28"/><path d="M19 30q26 36 52 0q-4 32-26 32t-26-32M28 22q17 26 36 2q0 24-19 24t-17-26M37 24q8-12 18 0q-6 14-18 0"/></g></svg><h2>Personagens</h2><div class="cards"><div><b>Amanises</b>A Mãe. Gentil, ligada à Noite Eterna.</div><div><b>Seraphine</b>Ouve a voz e escreve o primeiro livro.</div><div><b>Nox</b>Fala sobre a Mãe e parece saber do passado dela.</div><div><b>Um Rosário</b>O filho que escreveu a carta. Buscava vingança e começou a construir uma casa.</div><div><b>Espinhos</b>Citados entre os seguidores do culto.</div></div><h2>Guia da Noite</h2><div id="log" aria-live="polite"></div><div class="q"><button data-q="Quem é ela?">Quem é ela?</button><button data-q="Como encontrar?">Como encontrar?</button><button data-q="Quais os sinais?">Quais os sinais?</button><button data-q="Qual o segredo?">Qual o segredo?</button></div><input id="ask" aria-label="Pergunte ao guia" placeholder="Pergunte e aperte Enter"><h2>Seu livro, por Eiko Miyori</h2><div><figure><pre>  A NOITE
-   ETERNA
-
-Se você achou
-este livro,
-talvez ela já
-esteja te
-ouvindo.
-
-     ✿
-
-Escrito por
-Eiko Miyori</pre><figcaption><span>Página 1</span><button>Copiar</button></figcaption></figure><figure><pre>A Mãe
-
-Seu nome é
-Amanises.
-
-Ela chega como
-uma voz mansa
-no seu sono.
-
-Chama você de
-filho.</pre><figcaption><span>Página 2</span><button>Copiar</button></figcaption></figure><figure><pre>Os Sinais
-
-Terra nas mãos.
-Pétalas negras.
-Velas apagadas.
-
-Procure o
-círculo de pedra
-e as rosas negras.</pre><figcaption><span>Página 3</span><button>Copiar</button></figcaption></figure><figure><pre>A Voz
-
-Primeiro ela vem
-nos sonhos.
-
-Depois, mesmo
-acordado, você
-ainda a escuta.
-
-Ela não grita.
-Ela sussurra.</pre><figcaption><span>Página 4</span><button>Copiar</button></figcaption></figure><figure><pre>O Chá
-
-Dizem que ela
-senta no altar
-com uma xícara.
-
-Pergunta se você
-tem comido.
-
-E sabe quando
-você mente.</pre><figcaption><span>Página 5</span><button>Copiar</button></figcaption></figure><figure><pre>O Círculo
-
-Entre as pedras
-há oferendas.
-
-Seja gentil.
-Talvez receba
-um presente.
-
-Ela não promete
-que será bom.</pre><figcaption><span>Página 6</span><button>Copiar</button></figcaption></figure><figure><pre>O Segredo
-
-Ela ainda lembra
-como era ser
-a mulher do chá.
-
-Quem foi ela
-antes da noite?
-
-Talvez Nox
-saiba.</pre><figcaption><span>Página 7</span><button>Copiar</button></figcaption></figure><figure><pre>O Chamado
-
-Ela não pede
-que você esqueça
-nem que perdoe.
-
-Só que não sofra
-sozinho.
-
-Amanises te
-chamou.
-
-      - Eiko Miyori</pre><figcaption><span>Página 8</span><button>Copiar</button></figcaption></figure></div><nav><button id="p">Anterior</button><button id="n">Seguinte</button></nav></main>
-<script>document.querySelectorAll('figure button').forEach(b=>b.onclick=async()=>{const t=b.closest('figure').querySelector('pre').textContent;try{await navigator.clipboard.writeText(t);b.textContent='Copiado'}catch(e){getSelection().selectAllChildren(b.closest('figure').querySelector('pre'));b.textContent='Selecionado'}setTimeout(()=>b.textContent='Copiar',1500)});const f=document.querySelectorAll('figure');let i=0;function go(d){f[i].classList.remove('on');i=(i+d+f.length)%f.length;f[i].classList.add('on')}go(0);p.onclick=()=>go(-1);n.onclick=()=>go(1);for(let k=0;k<16;k++){const e=document.createElement('i');e.className='petal';e.style.left=Math.random()*95+'vw';e.style.animationDuration=9+Math.random()*9+'s';e.style.animationDelay=-Math.random()*12+'s';document.body.append(e)}</script><script>const KB=[["quem|amanises|mae|entidade", "Amanises \u00e9 a M\u00e3e, ligada \u00e0 Noite Eterna. Ela procura quem sofre em sil\u00eancio."], ["encontr|onde|circulo|achar|chamar", "Procure c\u00edrculos de pedra perto dos reinos, com rosas negras e velas apagadas. Diga que Amanises te chamou."], ["sinal|sinais|voz|sonho", "Voz no sono, m\u00e3os sujas de terra, p\u00e9talas negras e ouvir pensamentos alheios."], ["oferenda|presente", "H\u00e1 oferendas nos c\u00edrculos, mas os livros n\u00e3o dizem quais. O presente pode n\u00e3o ser agrad\u00e1vel."], ["nox", "Nox ficou estranho ao ouvir do sorriso dela. Teoria: ele a conheceu antes."], ["seraphine", "Seraphine ouve a voz que a chama de filha e convida os leitores a procurar os c\u00edrculos."], ["culto|espinho|rosario|seguidor", "Os livros citam os Espinhos e um Ros\u00e1rio da Noite Eterna. Quem se afasta n\u00e3o \u00e9 perseguido."], ["cha|segredo|passado|humana", "Ela disse que ainda se lembra de como era ser a mulher do ch\u00e1, e pediu segredo."], ["carta|filho|vinganca", "O filho queria vingan\u00e7a. Ela perguntou se era isso que ele queria para o resto da vida. Depois ele come\u00e7ou uma casa e plantou uma roseira."]];
+:root{color-scheme:dark;--bg:#0a0612;--tx:#ece3f2;--ac:#e8c47a;--rose:#9c1f55;--violet:#8a5cf0;--page:#f3e5c6;--ink:#2a1a16;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--tx);font:500 21px/1.6 'Cormorant Garamond',Georgia,serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+header{position:relative;min-height:540px;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 18px 50px;box-sizing:border-box;background:radial-gradient(ellipse at 50% 35%,#4a1f6e,transparent 65%)}
+.eclipse{position:absolute;top:50px;width:250px;height:250px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 2px #e8c47a,0 0 50px 12px var(--rose),0 0 130px 50px #8a5cf066;animation:breathe 6s ease-in-out infinite}
+@keyframes breathe{50%{box-shadow:0 0 0 2px #e8c47a,0 0 80px 22px var(--rose),0 0 170px 70px #8a5cf088}}
+h1,h2,h3{font-family:'Pirata One',Georgia,serif;font-weight:400;margin:0;color:var(--ac)}
+h1{position:relative;font-size:clamp(4rem,18vw,8rem);line-height:1;text-shadow:0 4px 30px #000}
+h2{font-size:2.8rem;text-align:center;margin:80px 0 24px}
+h2::after{content:"✦";display:block;font-size:1rem;color:var(--rose)}
+nav{position:sticky;top:env(safe-area-inset-top,0);z-index:5;display:flex;justify-content:center;flex-wrap:wrap;gap:4px 22px;padding:10px;background:#0a0612e6;border-block:1px solid #e8c47a44}
+nav a{color:var(--tx);text-decoration:none}nav a:hover{color:var(--ac)}
+main{position:relative;max-width:780px;margin:auto;padding:0 18px 70px}
+section{scroll-margin-top:60px}
+.lead{font-size:1.45rem;text-align:center}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px}
+.card{padding:22px;border:1px solid #e8c47a55;outline:1px solid #e8c47a22;outline-offset:5px;border-radius:120px 120px 8px 8px;text-align:center;background:linear-gradient(#2a1240cc,#14091fcc);transition:.35s}
+.card:hover{transform:translateY(-8px);box-shadow:0 14px 40px #9c1f5577;border-color:var(--ac)}
+.card h3{font-size:1.8rem;margin-top:18px}
+.book{max-width:320px;margin:auto;min-height:420px;box-sizing:border-box;display:flex;flex-direction:column;background:linear-gradient(90deg,#cbb586,var(--page) 14%);color:var(--ink);border:12px solid #571f26;border-radius:6px 20px 20px 6px;padding:24px;box-shadow:0 24px 60px #000,0 0 40px #9c1f5555}
+.book.turn{animation:turn .5s}
+@keyframes turn{from{transform:perspective(900px) rotateY(-70deg);opacity:0}}
+pre{flex:1;white-space:pre-wrap;font:inherit;line-height:1.4;margin:0}
+.row{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:18px 0}
+button{font:inherit;font-size:1rem;cursor:pointer;color:var(--tx);background:linear-gradient(#b3285f,#6d123b);border:1px solid #e8c47a77;border-radius:99px;padding:8px 20px}
+button:hover{filter:brightness(1.25)}
+#log{height:380px;overflow:auto;display:flex;flex-direction:column;gap:12px;padding:18px;border:1px solid #e8c47a66;border-radius:18px;background:#120a1dee}
+#log p{margin:0;max-width:85%;align-self:flex-start;padding:10px 16px;border-radius:4px 18px 18px 18px;background:#2d1848;white-space:pre-wrap}
+#log p.eu{align-self:flex-end;background:var(--rose);border-radius:18px 4px 18px 18px}
+#ask{display:flex;gap:8px;margin-top:10px}
+input{flex:1;min-width:0;font:inherit;padding:10px 18px;border-radius:99px;border:1px solid #e8c47a77;background:#1a1028;color:var(--tx)}
+#mode{font-size:1rem;text-align:center;opacity:.8}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}canvas{display:none}}
+.eclipse{cursor:pointer;touch-action:manipulation;display:flex;align-items:center;justify-content:center;gap:36px;z-index:2;user-select:none}
+.eye{width:44px;height:24px;border-radius:50%;background:#f4dcff;overflow:hidden;transform:scaleY(0);transition:transform .25s;display:flex;align-items:center;justify-content:center}
+.eye b{width:14px;height:22px;border-radius:50%;background:#4a0a2a}
+.awake .eye{transform:scaleY(1)}
+.shake{animation:shake .5s!important}@keyframes shake{20%,60%{translate:-14px 0;rotate:-6deg}40%,80%{translate:14px 0;rotate:6deg}}
+.bit{position:fixed;z-index:9;pointer-events:none;font-size:28px;transition:transform 1.4s ease-out,opacity 1.4s}
+.flash{filter:invert(1) hue-rotate(180deg)}
+#say{position:relative;min-height:1.6em;margin:0 0 6px;font-style:italic;color:var(--ac)}
+</style></head><body><canvas id="sky"></canvas>
+<header><div class="eclipse" id="orb" role="button" tabindex="0" aria-label="Tocar no eclipse"><span class="eye"><b></b></span><span class="eye"><b></b></span></div><h1>Amanises</h1><p id="say">Toque no círculo...</p><p class="lead">A Entidade do Desespero, Mãe das Maldições</p></header>
+<nav><a href="#historia">História</a><a href="#culto">Culto</a><a href="#achar">Como achar</a><a href="#livro">Livro</a><a href="#guia">Perguntar</a></nav>
+<main><div id="lore"></div>
+<section id="livro"><h2>O Livro de Eiko Miyori</h2><div class="book"><pre id="pg"></pre><span id="num"></span></div><div class="row"><button id="prev">Anterior</button><button id="copy">Copiar</button><button id="next">Seguinte</button></div></section>
+<section id="guia"><h2>Pergunte à Noite</h2><div id="log" aria-live="polite"></div><div class="row" id="sug"></div><form id="ask"><input id="q" aria-label="Sua pergunta" placeholder="Pergunte o que quiser"><button>Enviar</button></form><p id="mode"></p></section></main>
+<script>
+const L=[
+['historia','Quem é Amanises',[['A essência','Manifestação do Desespero, uma entidade antiga que representa a dor, a perda e o sofrimento. Não nasceu necessariamente da maldade, mas da realidade de que nem toda ferida se cura.'],['A Mãe','Divindade cruel, imprevisível e possessiva, mas com afeto genuíno pelos filhos. Acolhe, protege e ensina. Pode amaldiçoar ou destruir quem ameaça o que é dela.'],['Quem ela acolhe','Não exige bondade, justiça ou dignidade. Recebe quem carrega feridas, ressentimentos, arrependimentos e desejos sem lugar no mundo.']]],
+['culto','O Culto da Noite Eterna',[['Pactos','Feitos de vínculos, promessas e oferendas. Dão acesso à Magia Antiga, aos malefícios e à essência dela.'],['A dádiva','Não é o fim do sofrimento, mas transformar o que machuca em poder.'],['Nox Ravencroft','Primeiro Filho, por muito tempo representante e principal guardião dos ensinamentos da Mãe.'],['Seguidores','Reconhecem Amanises como Mãe e Senhora, preservam saberes esquecidos e espalham maldições. Os livros citam Espinhos e Rosários.']]],
+['achar','Como encontrar',[['Os círculos','Círculos de pedra perto dos reinos, com símbolos gravados, rosas negras e velas apagadas.'],['Os sinais','Voz no sono, mãos sujas de terra, pétalas negras e ouvir os pensamentos de quem dá pena.'],['O encontro','Leve respeito e uma oferenda (os livros não dizem qual). Diga que Amanises te chamou. O presente pode não ser agradável.'],['O segredo','Ela ainda lembra como era ser a mulher do chá, e pediu que isso não fosse contado.']]]];
+lore.innerHTML=L.map(([id,t,c])=>`<section id="${id}"><h2>${t}</h2><div class="cards">${c.map(([a,b])=>`<div class="card"><h3>${a}</h3><p>${b}</p></div>`).join('')}</div></section>`).join('');
+const P=["A NOITE ETERNA\n\nSe você achou\neste livro,\ntalvez ela já\nesteja te ouvindo.\n\nEscrito por\nEiko Miyori","A Mãe\n\nSeu nome é\nAmanises.\n\nEla chega como\numa voz mansa\nno seu sono.","Os Sinais\n\nTerra nas mãos.\nPétalas negras.\nVelas apagadas.\n\nProcure o círculo\nde pedra.","A Voz\n\nEla não grita.\nEla sussurra.","O Chá\n\nEla senta no altar\ncom uma xícara.\n\nE sabe quando\nvocê mente.","O Círculo\n\nSeja gentil.\nTalvez receba\num presente.\n\nEla não promete\nque será bom.","O Segredo\n\nQuem foi ela\nantes da noite?\n\nTalvez Nox saiba.","O Chamado\n\nEla não pede que\nvocê esqueça\nnem que perdoe.\n\nSó que não sofra\nsozinho.\n\n- Eiko Miyori"];
+let i=0;const book=pg.parentNode;
+function show(d){i=(i+d+P.length)%P.length;pg.textContent=P[i];num.textContent='Página '+(i+1);book.classList.remove('turn');void book.offsetWidth;book.classList.add('turn')}
+prev.onclick=()=>show(-1);next.onclick=()=>show(1);show(0);
+copy.onclick=async()=>{try{await navigator.clipboard.writeText(P[i]);copy.textContent='Copiado'}catch(e){getSelection().selectAllChildren(pg);copy.textContent='Selecionado'}setTimeout(()=>copy.textContent='Copiar',1500)};
+const facts=L.flatMap(s=>s[2]).concat([['Seraphine','Ouviu a voz que a chama de filha e escreveu o primeiro livro, convidando outros a procurar os círculos.'],['Carta do filho','Ele queria vingança; ela perguntou se era isso que queria para a vida toda. Não o perseguiu quando se afastou. Depois ele começou uma casa e plantou uma roseira.'],['Diário','A Mãe apareceu no altar com chá. Nox ficou estranho ao ouvir do sorriso e da cabeça inclinada.']]);
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+const stop=['como','quem','qual','quais','sobre','para','voce','amanises','dela','isso','onde','porque'];
+function search(q){const w=norm(q).split(/\W+/).filter(x=>x.length>2&&!stop.includes(x));let best,m=0;for(const f of facts){const h=norm(f[0]),t=norm(f[1]);const s=w.reduce((a,x)=>a+(h.includes(x.slice(0,5))?3:t.includes(x.slice(0,5))?1:0),0);if(s>m){m=s;best=f}}if(best)return best[1];return norm(q).includes('quem')?facts[1][1]:'Não achei isso nos registros. Tente perguntar sobre pactos, Nox, círculos, sinais ou o segredo.'}
 function say(t,c){const e=document.createElement('p');e.textContent=t;e.className=c||'';log.append(e);log.scrollTop=log.scrollHeight;return e}
-function answer(q){if(!q.trim())return;say(q,'eu');const n=q.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');const r=[...KB.slice(1),KB[0]].find(k=>new RegExp('\\b('+k[0]+')').test(n));const e=say('...');setTimeout(()=>{e.textContent=r?r[1]:'Não achei isso nos livros. Tente: Nox, círculo, sinais, culto ou carta.';log.scrollTop=log.scrollHeight},500)}
-say('Olá. Sou o guia da Noite Eterna. O que você quer saber?');
-document.querySelectorAll('[data-q]').forEach(b=>b.onclick=()=>answer(b.dataset.q));
-ask.onkeydown=e=>{if(e.key==='Enter'){answer(ask.value);ask.value=''}}</script></body></html>
+let ai=null,busy=false;const hist=[];
+const local='Modo simples: respostas tiradas dos registros deste site.';mode.textContent=local;
+if(window.claude&&window.claude.use)window.claude.use('sample').then(s=>{ai=s;if(s)mode.textContent='Guia com IA ligado: pergunte o que quiser.'});
+async function answer(t){t=t.trim();if(!t||busy)return;busy=true;say(t,'eu');const e=say('...');
+if(ai){try{const ctx='Você é o guia de um site sobre um RP de Minecraft. Responda em português, curto e claro, a qualquer pergunta. Sobre a história use só estes registros; se não estiver neles, diga isso e marque qualquer ideia como teoria.\n'+facts.map(f=>f.join(': ')).join('\n');
+const r=await ai([{role:'user',content:ctx},...hist.slice(-6),{role:'user',content:t}],{cache:false,onText:({text})=>{e.textContent=text;log.scrollTop=log.scrollHeight}});e.textContent=r.text;hist.push({role:'user',content:t},{role:'assistant',content:r.text})}
+catch(x){e.textContent=search(t);mode.textContent='A IA não respondeu agora. '+local}}
+else e.textContent=search(t);log.scrollTop=log.scrollHeight;busy=false}
+ask.onsubmit=ev=>{ev.preventDefault();answer(q.value);q.value=''};
+['Quem é Nox?','Como faço um pacto?','Onde ficam os círculos?','Qual é o segredo?'].forEach(t=>{const b=document.createElement('button');b.textContent=t;b.onclick=()=>answer(t);sug.append(b)});
+say('A Noite escuta. O que você quer saber?');
+const c=sky.getContext('2d');let W,H;const fit=()=>{W=sky.width=innerWidth;H=sky.height=innerHeight};fit();onresize=fit;
+const dots=Array.from({length:90},(_,k)=>({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.4,p:k<20,v:Math.random()*.0008+.0004,a:Math.random()*6}));
+(function draw(){c.clearRect(0,0,W,H);for(const d of dots){d.a+=.02;if(d.p){d.y=(d.y+d.v)%1;c.fillStyle='#b0306acc';c.beginPath();c.ellipse(d.x*W+Math.sin(d.a)*25,d.y*H,7,3.5,d.a,0,7);c.fill()}else{c.fillStyle=`rgba(255,240,215,${.35+.3*Math.sin(d.a)})`;c.fillRect(d.x*W,d.y*H,d.r,d.r)}}requestAnimationFrame(draw)})();
+</script><script>
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function burst(list,n){if(still)return;const r=orb.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;for(let k=0;k<n;k++){const e=document.createElement('span');e.className='bit';e.textContent=list[k%list.length];e.style.left=x+'px';e.style.top=y+'px';document.body.append(e);requestAnimationFrame(()=>requestAnimationFrame(()=>{const a=k/n*6.28,d=100+Math.random()*180;e.style.transform=`translate(${Math.cos(a)*d}px,${Math.sin(a)*d}px) rotate(${Math.random()*720}deg)`;e.style.opacity=0}));setTimeout(()=>e.remove(),1500)}}
+const toys=[['Ela abriu os olhos.',()=>orb.classList.add('awake')],['Rosas! Ninguém pediu.',()=>burst(['🌹','🥀'],22)],['Hora do chá.',()=>burst(['🍵','🫖'],14)],['Ei, para de cutucar.',()=>{orb.classList.remove('shake');void orb.offsetWidth;orb.classList.add('shake')}],['A Noite piscou.',()=>{document.body.classList.add('flash');setTimeout(()=>document.body.classList.remove('flash'),180)}],['Morcegos inúteis.',()=>burst(['🦇'],18)],['Ela voltou a dormir.',()=>orb.classList.remove('awake')]];
+let t=0;function play(){const [m,f]=toys[t++%toys.length];document.getElementById('say').textContent=m;f()}
+orb.onclick=play;orb.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();play()}};
+addEventListener('pointermove',e=>{const r=orb.getBoundingClientRect(),dx=e.clientX-r.left-r.width/2,dy=e.clientY-r.top-r.height/2,d=Math.hypot(dx,dy)||1;orb.querySelectorAll('b').forEach(p=>p.style.translate=`${dx/d*11}px ${dy/d*2}px`)});
+</script></body></html>
